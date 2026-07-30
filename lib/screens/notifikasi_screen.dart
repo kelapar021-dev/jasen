@@ -1,0 +1,86 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../providers/notifikasi_provider.dart';
+
+class NotifikasiScreen extends StatefulWidget {
+  const NotifikasiScreen({super.key});
+
+  @override
+  State<NotifikasiScreen> createState() => _NotifikasiScreenState();
+}
+
+class _NotifikasiScreenState extends State<NotifikasiScreen> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      context.read<NotifikasiProvider>().fetch();
+    });
+  }
+
+  Color _matkulColor(String name) {
+    final colors = [Colors.indigo, Colors.teal, Colors.orange, Colors.pink, Colors.cyan, Colors.deepPurple, Colors.amber, Colors.brown, Colors.blueGrey, Colors.deepOrange];
+    return colors[name.hashCode.abs() % colors.length];
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final notif = context.watch<NotifikasiProvider>();
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Notifikasi'),
+        actions: [
+          if (notif.belumBaca > 0)
+            Padding(
+              padding: const EdgeInsets.only(right: 12),
+              child: Chip(label: Text('${notif.belumBaca} baru')),
+            ),
+        ],
+      ),
+      body: notif.loading
+          ? const Center(child: CircularProgressIndicator())
+          : notif.error != null
+              ? Center(child: Text(notif.error!))
+              : notif.list.isEmpty
+                  ? const Center(child: Text('Tidak ada notifikasi'))
+                  : ListView.builder(
+                      padding: const EdgeInsets.all(8),
+                      itemCount: notif.list.length,
+                      itemBuilder: (_, i) {
+                        final item = notif.list[i];
+                        final color = _matkulColor(item.namaMatkul);
+                        final isUnread = item.statusBaca == 'Belum';
+                        return Padding(
+                          padding: const EdgeInsets.only(bottom: 8),
+                          child: Container(
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border(left: BorderSide(color: color, width: 4)),
+                              color: isUnread ? color.withAlpha(15) : Colors.grey.shade50,
+                            ),
+                            child: ListTile(
+                              leading: CircleAvatar(
+                                backgroundColor: color.withAlpha(30),
+                                child: Icon(
+                                  isUnread ? Icons.mark_email_unread : Icons.mark_email_read,
+                                  color: color, size: 20,
+                                ),
+                              ),
+                              title: Text(item.namaMatkul, style: TextStyle(fontWeight: FontWeight.bold, color: color)),
+                              subtitle: Text(item.pesan, maxLines: 2, overflow: TextOverflow.ellipsis),
+                              isThreeLine: true,
+                              onTap: () {
+                                if (item.statusBaca == 'Belum') {
+                                  context.read<NotifikasiProvider>().baca(item.id);
+                                }
+                                Navigator.of(context).pushNamed('/notifikasi-detail', arguments: item);
+                              },
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+    );
+  }
+}
