@@ -28,6 +28,22 @@ class _AbsensiScreenState extends State<AbsensiScreen> {
     }
   }
 
+  Color _verifikasiColor(String status) {
+    switch (status) {
+      case 'Disetujui': return Colors.green;
+      case 'Ditolak':   return Colors.red;
+      default:          return Colors.orange;
+    }
+  }
+
+  String _verifikasiLabel(String status) {
+    switch (status) {
+      case 'Disetujui': return 'Disetujui';
+      case 'Ditolak':   return 'Ditolak';
+      default:          return 'Menunggu';
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final absen = context.watch<AbsensiProvider>();
@@ -59,9 +75,22 @@ class _AbsensiScreenState extends State<AbsensiScreen> {
                             title: Text(item.namaMatkul),
                             subtitle: Text('Pertemuan ${item.pertemuanKe}\n${item.tanggal}'),
                             isThreeLine: true,
-                            trailing: Chip(
-                              label: Text(item.status, style: const TextStyle(fontSize: 11, color: Colors.white)),
-                              color: WidgetStatePropertyAll(_statusColor(item.status)),
+                            trailing: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Chip(
+                                  label: Text(item.status, style: const TextStyle(fontSize: 11, color: Colors.white)),
+                                  color: WidgetStatePropertyAll(_statusColor(item.status)),
+                                ),
+                                const SizedBox(width: 6),
+                                Chip(
+                                  label: Text(
+                                    _verifikasiLabel(item.statusVerifikasi),
+                                    style: const TextStyle(fontSize: 11, color: Colors.white),
+                                  ),
+                                  color: WidgetStatePropertyAll(_verifikasiColor(item.statusVerifikasi)),
+                                ),
+                              ],
                             ),
                             onTap: () => Navigator.of(context).pushNamed('/absensi-detail', arguments: item),
                           ),

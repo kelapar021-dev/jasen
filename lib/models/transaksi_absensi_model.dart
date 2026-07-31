@@ -9,6 +9,10 @@ class TransaksiAbsensiModel {
   final String? topik;
   final String status;
   final String? keterangan;
+  final String statusVerifikasi;
+  final String? verifikator;
+  final String? tanggalVerifikasi;
+  final String? alasanPenolakan;
 
   TransaksiAbsensiModel({
     required this.id,
@@ -21,6 +25,10 @@ class TransaksiAbsensiModel {
     this.topik,
     required this.status,
     this.keterangan,
+    this.statusVerifikasi = 'Menunggu',
+    this.verifikator,
+    this.tanggalVerifikasi,
+    this.alasanPenolakan,
   });
 
   factory TransaksiAbsensiModel.fromJson(Map<String, dynamic> json) {
@@ -35,6 +43,10 @@ class TransaksiAbsensiModel {
       topik: json['topik'],
       status: json['status_hadir'] ?? '',
       keterangan: json['keterangan'],
+      statusVerifikasi: json['status_verifikasi'] ?? 'Menunggu',
+      verifikator: json['verifikator'],
+      tanggalVerifikasi: json['tanggal_verifikasi'],
+      alasanPenolakan: json['alasan_penolakan'],
     );
   }
 }

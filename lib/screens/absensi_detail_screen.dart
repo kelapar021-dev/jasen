@@ -14,6 +14,14 @@ class AbsensiDetailScreen extends StatelessWidget {
     }
   }
 
+  Color _verifikasiColor(String status) {
+    switch (status) {
+      case 'Disetujui': return Colors.green;
+      case 'Ditolak':   return Colors.red;
+      default:          return Colors.orange;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -46,6 +54,40 @@ class AbsensiDetailScreen extends StatelessWidget {
                 ],
               ),
               if (item.keterangan != null) _row('Keterangan', item.keterangan!),
+            ]),
+            _infoCard(context, 'Verifikasi', [
+              Row(
+                children: [
+                  const SizedBox(width: 120, child: Text('Verifikasi', style: TextStyle(fontWeight: FontWeight.w500, color: Colors.grey))),
+                  Chip(
+                    label: Text(item.statusVerifikasi ?? 'Menunggu', style: const TextStyle(fontSize: 12, color: Colors.white)),
+                    color: WidgetStatePropertyAll(_verifikasiColor(item.statusVerifikasi ?? 'Menunggu')),
+                  ),
+                ],
+              ),
+              if (item.verifikator != null) _row('Diverifikasi Oleh', item.verifikator!),
+              if (item.tanggalVerifikasi != null) _row('Tanggal', item.tanggalVerifikasi.toString()),
+              if (item.alasanPenolakan != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: Colors.red.shade50,
+                      borderRadius: BorderRadius.circular(8),
+                      border: Border.all(color: Colors.red.shade200),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('Alasan Penolakan', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Colors.red.shade700)),
+                        const SizedBox(height: 4),
+                        Text(item.alasanPenolakan!, style: const TextStyle(fontSize: 13)),
+                      ],
+                    ),
+                  ),
+                ),
             ]),
           ],
         ),

@@ -109,6 +109,28 @@ class _AbsensiFormScreenState extends State<AbsensiFormScreen> {
                 decoration: const InputDecoration(labelText: 'Keterangan (opsional)'),
                 maxLines: 2,
               ),
+              const SizedBox(height: 16),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: Colors.orange.shade50,
+                  borderRadius: BorderRadius.circular(8),
+                  border: Border.all(color: Colors.orange.shade200),
+                ),
+                child: Row(
+                  children: [
+                    Icon(Icons.info_outline, color: Colors.orange.shade700, size: 18),
+                    const SizedBox(width: 8),
+                    const Expanded(
+                      child: Text(
+                        'Absensi akan diverifikasi oleh dosen atau staf TU sebelum masuk rekap.',
+                        style: TextStyle(fontSize: 12),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
               const SizedBox(height: 32),
               SizedBox(
                 width: double.infinity,
