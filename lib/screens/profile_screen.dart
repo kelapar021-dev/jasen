@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/auth_provider.dart';
+import '../widgets/siakad_logo.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -10,7 +11,13 @@ class ProfileScreen extends StatelessWidget {
     final user = context.watch<AuthProvider>().user;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Profil')),
+      appBar: AppBar(
+        leading: Padding(
+          padding: const EdgeInsets.all(10),
+          child: const SiakadLogo(size: 24),
+        ),
+        title: const Text('Profil'),
+      ),
       body: user == null
           ? const Center(child: CircularProgressIndicator())
           : ListView(
@@ -71,7 +78,7 @@ class ProfileScreen extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFF303F9F), Color(0xFF7B1FA2)],
+          colors: [Color(0xFF0D2E6E), Color(0xFF1D4ED8)],
         ),
         borderRadius: BorderRadius.only(
           bottomLeft: Radius.circular(24),

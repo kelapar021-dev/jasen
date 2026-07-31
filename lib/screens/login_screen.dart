@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/auth_provider.dart';
+import '../widgets/siakad_logo.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -50,7 +51,7 @@ class _LoginScreenState extends State<LoginScreen> {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [Color(0xFF303F9F), Color(0xFF7B1FA2)],
+            colors: [Color(0xFF0D2E6E), Color(0xFF1D4ED8)],
           ),
         ),
         child: Center(
@@ -66,13 +67,11 @@ class _LoginScreenState extends State<LoginScreen> {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      CircleAvatar(
-                        radius: 36,
-                        backgroundColor: Theme.of(context).primaryColor,
-                        child: const Icon(Icons.school, size: 40, color: Colors.white),
-                      ),
+                      SiakadLogo(size: 64, color: Theme.of(context).primaryColor),
                       const SizedBox(height: 16),
-                      Text('SIAKAD', style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold)),
+                      Text('SIAKAD', style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold, color: Theme.of(context).primaryColor)),
+                      const SizedBox(height: 4),
+                      Text('Sistem Informasi Akademik', style: TextStyle(color: Colors.grey.shade500, fontSize: 13)),
                       const SizedBox(height: 4),
                       Text('Login Mahasiswa', style: TextStyle(color: Colors.grey.shade600)),
                       const SizedBox(height: 32),

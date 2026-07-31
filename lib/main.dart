@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'widgets/siakad_logo.dart';
 import 'providers/auth_provider.dart';
 import 'providers/krs_provider.dart';
 import 'providers/jadwal_provider.dart';
@@ -56,27 +57,33 @@ class MyApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
           colorScheme: ColorScheme.fromSeed(
-            seedColor: Colors.indigo,
-            secondary: const Color(0xFF7B1FA2),
+            seedColor: const Color(0xFF2563EB),
+            primary: const Color(0xFF2563EB),
+            secondary: const Color(0xFF1D4ED8),
             brightness: Brightness.light,
           ),
           useMaterial3: true,
-          scaffoldBackgroundColor: const Color(0xFFF5F5F5),
+          scaffoldBackgroundColor: const Color(0xFFF1F5F9),
           appBarTheme: const AppBarTheme(
             centerTitle: true,
             elevation: 0,
+            backgroundColor: Color(0xFF0D2E6E),
+            foregroundColor: Colors.white,
             scrolledUnderElevation: 1,
           ),
           cardTheme: CardThemeData(
-            elevation: 1,
+            elevation: 2,
+            shadowColor: Color(0xFF2563EB).withAlpha(25),
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
           ),
           navigationBarTheme: NavigationBarThemeData(
-            indicatorColor: Colors.indigo.withAlpha(30),
+            indicatorColor: Color(0xFF2563EB).withAlpha(30),
             labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
           ),
           elevatedButtonTheme: ElevatedButtonThemeData(
             style: ElevatedButton.styleFrom(
+              backgroundColor: const Color(0xFF2563EB),
+              foregroundColor: Colors.white,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
             ),
@@ -148,10 +155,23 @@ class _SplashScreenState extends State<SplashScreen> {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [Color(0xFF303F9F), Color(0xFF7B1FA2)],
+            colors: [Color(0xFF0D2E6E), Color(0xFF1D4ED8)],
           ),
         ),
-        child: const Center(child: CircularProgressIndicator(color: Colors.white)),
+        child: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const SiakadLogo(size: 80),
+              const SizedBox(height: 16),
+              const Text('SIAKAD', style: TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold)),
+              const SizedBox(height: 4),
+              Text('Sistem Informasi Akademik', style: TextStyle(color: Colors.white.withAlpha(200), fontSize: 13)),
+              const SizedBox(height: 32),
+              const CircularProgressIndicator(color: Colors.white),
+            ],
+          ),
+        ),
       ),
     );
   }

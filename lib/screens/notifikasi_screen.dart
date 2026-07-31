@@ -19,7 +19,11 @@ class _NotifikasiScreenState extends State<NotifikasiScreen> {
   }
 
   Color _matkulColor(String name) {
-    final colors = [Colors.indigo, Colors.teal, Colors.orange, Colors.pink, Colors.cyan, Colors.deepPurple, Colors.amber, Colors.brown, Colors.blueGrey, Colors.deepOrange];
+    final colors = [
+      const Color(0xFF2563EB), const Color(0xFF0D2E6E), const Color(0xFF1D4ED8),
+      const Color(0xFF3B82F6), const Color(0xFF60A5FA), const Color(0xFF7C3AED),
+      const Color(0xFF0891B2), const Color(0xFF0E7490),
+    ];
     return colors[name.hashCode.abs() % colors.length];
   }
 
@@ -57,7 +61,7 @@ class _NotifikasiScreenState extends State<NotifikasiScreen> {
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(12),
                               border: Border(left: BorderSide(color: color, width: 4)),
-                              color: isUnread ? color.withAlpha(15) : Colors.grey.shade50,
+                              color: isUnread ? color.withAlpha(15) : Colors.white,
                             ),
                             child: ListTile(
                               leading: CircleAvatar(
