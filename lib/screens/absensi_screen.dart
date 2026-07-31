@@ -34,6 +34,15 @@ class _AbsensiScreenState extends State<AbsensiScreen> {
 
     return Scaffold(
       appBar: AppBar(title: const Text('Absensi')),
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () async {
+          final prov = context.read<AbsensiProvider>();
+          final ok = await Navigator.of(context).pushNamed('/absensi-form');
+          if (ok == true && mounted) prov.fetch();
+        },
+        icon: const Icon(Icons.add),
+        label: const Text('Isi Absensi'),
+      ),
       body: absen.loading
           ? const Center(child: CircularProgressIndicator())
           : absen.error != null

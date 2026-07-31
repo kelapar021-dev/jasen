@@ -18,6 +18,7 @@ import 'screens/krs_detail_screen.dart';
 import 'screens/jadwal_screen.dart';
 import 'screens/jadwal_detail_screen.dart';
 import 'screens/absensi_screen.dart';
+import 'screens/absensi_form_screen.dart';
 import 'screens/absensi_detail_screen.dart';
 import 'screens/rekap_screen.dart';
 import 'screens/rekap_detail_screen.dart';
@@ -97,6 +98,7 @@ class MyApp extends StatelessWidget {
           '/krs-form': (_) => const KrsFormScreen(),
           '/jadwal': (_) => const JadwalScreen(),
           '/absensi': (_) => const AbsensiScreen(),
+          '/absensi-form': (_) => const AbsensiFormScreen(),
           '/rekap': (_) => const RekapScreen(),
           '/pembayaran': (_) => const PembayaranScreen(),
           '/pembayaran-form': (ctx) {

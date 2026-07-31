@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
-import '../models/absensi_model.dart';
 
 class AbsensiDetailScreen extends StatelessWidget {
-  final AbsensiModel item;
+  final dynamic item;
   const AbsensiDetailScreen({super.key, required this.item});
 
   Color _statusColor(String status) {
